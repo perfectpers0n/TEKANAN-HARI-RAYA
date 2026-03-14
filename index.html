@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>THR Lebaran</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ffd86f,#fc6262);
+font-family:Arial;
+overflow:hidden;
+}
+
+.container{
+text-align:center;
+perspective:1000px;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:10px;
+background:#ff5a5f;
+color:white;
+font-size:16px;
+cursor:pointer;
+margin-top:20px;
+}
+
+/* ENVELOPE */
+
+.envelope{
+width:320px;
+height:200px;
+position:relative;
+transform-style:preserve-3d;
+}
+
+.base{
+width:100%;
+height:100%;
+background:#d94c4c;
+border-radius:8px;
+position:absolute;
+box-shadow:0 20px 40px rgba(0,0,0,0.3);
+}
+
+.flap{
+width:100%;
+height:110px;
+background:#b83c3c;
+position:absolute;
+top:0;
+clip-path:polygon(0 0,100% 0,50% 100%);
+transform-origin:top;
+transition:1.2s;
+transform-style:preserve-3d;
+}
+
+.open .flap{
+transform:rotateX(180deg);
+}
+
+/* PAPER */
+
+.paper{
+width:280px;
+height:170px;
+background:white;
+position:absolute;
+left:20px;
+top:20px;
+border-radius:10px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:15px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+transform:translateY(0);
+transition:1.2s;
+}
+
+.pull{
+transform:translateY(-170px);
+}
+
+.flip{
+transform:rotateY(180deg);
+}
+
+.back{
+display:none;
+}
+
+.paper.flip .front{
+display:none;
+}
+
+.paper.flip .back{
+display:block;
+}
+
+.money{
+font-size:32px;
+color:green;
+font-weight:bold;
+}
+
+/* CONFETTI */
+
+.confetti{
+position:absolute;
+width:10px;
+height:10px;
+top:-10px;
+animation:fall 3s linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(100vh) rotate(720deg);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="envelope" id="envelope">
+
+<div class="base"></div>
+
+<div class="flap"></div>
+
+<div class="paper" id="paper">
+
+<div class="front">
+
+<div id="geser">geser ke atas</div>
+
+<div id="isi" style="display:none">
+
+<h3>Selamat Idul Fitri 🌙</h3>
+
+<div class="money" id="uang"></div>
+
+<p onclick="balik()">tekan untuk membalik</p>
+
+</div>
+
+</div>
+
+<div class="back">
+
+<h1>TAPI BOONG 😝</h1>
+
+</div>
+
+</div>
+
+</div>
+
+<button onclick="buka()">tekan disini</button>
+
+</div>
+
+<audio id="prank">
+<source src="https://www.soundjay.com/human/laugh-1.mp3">
+</audio>
+
+<script>
+
+let list=[
+10000,20000,30000,40000,50000,
+60000,70000,80000,90000,100000
+]
+
+let random=list[Math.floor(Math.random()*list.length)]
+
+document.getElementById("uang").innerText=
+"Rp "+random.toLocaleString()
+
+function buka(){
+
+document.getElementById("envelope")
+.classList.add("open")
+
+}
+
+let startY=0
+
+document.getElementById("paper")
+.addEventListener("touchstart",e=>{
+startY=e.touches[0].clientY
+})
+
+document.getElementById("paper")
+.addEventListener("touchend",e=>{
+
+let endY=e.changedTouches[0].clientY
+
+if(startY-endY>50){
+
+document.getElementById("paper")
+.classList.add("pull")
+
+document.getElementById("geser")
+.style.display="none"
+
+document.getElementById("isi")
+.style.display="block"
+
+confetti()
+
+}
+
+})
+
+function balik(){
+
+document.getElementById("paper")
+.classList.toggle("flip")
+
+document.getElementById("prank").play()
+
+}
+
+function confetti(){
+
+for(let i=0;i<40;i++){
+
+let c=document.createElement("div")
+
+c.className="confetti"
+
+c.style.left=Math.random()*100+"vw"
+
+c.style.backgroundColor=
+"hsla("+Math.random()*360+",100%,50%,1)"
+
+document.body.appendChild(c)
+
+setTimeout(()=>{c.remove()},3000)
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
